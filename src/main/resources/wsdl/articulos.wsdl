@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:sch="http://www.ferreteria.com/servidor/gen" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://www.ferreteria.com/servidor/gen" targetNamespace="http://www.ferreteria.com/servidor/gen">
+  <wsdl:types>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://www.ferreteria.com/servidor/gen">
+
+    <xs:complexType name="ArticuloType">
+        <xs:sequence>
+            <xs:element minOccurs="0" name="id" type="xs:long"/>
+            <xs:element name="codigo" type="xs:string"/>
+            <xs:element name="nombre" type="xs:string"/>
+            <xs:element name="categoria" type="xs:string"/>
+            <xs:element name="precioCompra" type="xs:double"/>
+            <xs:element name="precioVenta" type="xs:double"/>
+            <xs:element name="stock" type="xs:int"/>
+            <xs:element name="stockMinimo" type="xs:int"/>
+            <xs:element name="proveedor" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:element name="ConsultarArticuloRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="codigo" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ConsultarArticuloResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="articulo" type="tns:ArticuloType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="InsertarArticuloRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="articulo" type="tns:ArticuloType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="InsertarArticuloResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="articulo" type="tns:ArticuloType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>
+  </wsdl:types>
+  <wsdl:message name="InsertarArticuloResponse">
+    <wsdl:part element="tns:InsertarArticuloResponse" name="InsertarArticuloResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="ConsultarArticuloRequest">
+    <wsdl:part element="tns:ConsultarArticuloRequest" name="ConsultarArticuloRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="InsertarArticuloRequest">
+    <wsdl:part element="tns:InsertarArticuloRequest" name="InsertarArticuloRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="ConsultarArticuloResponse">
+    <wsdl:part element="tns:ConsultarArticuloResponse" name="ConsultarArticuloResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="ArticulosPort">
+    <wsdl:operation name="InsertarArticulo">
+      <wsdl:input message="tns:InsertarArticuloRequest" name="InsertarArticuloRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:InsertarArticuloResponse" name="InsertarArticuloResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarArticulo">
+      <wsdl:input message="tns:ConsultarArticuloRequest" name="ConsultarArticuloRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:ConsultarArticuloResponse" name="ConsultarArticuloResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ArticulosPortSoap11" type="tns:ArticulosPort">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="InsertarArticulo">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="InsertarArticuloRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="InsertarArticuloResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultarArticulo">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="ConsultarArticuloRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="ConsultarArticuloResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ArticulosPortService">
+    <wsdl:port binding="tns:ArticulosPortSoap11" name="ArticulosPortSoap11">
+      <soap:address location="http://192.168.100.9:8080/ws"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
